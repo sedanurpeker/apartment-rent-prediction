@@ -1,0 +1,5 @@
+model,mape,median_error,mae
+Usual rent of the city,22.2117,16.8224,332.4880
+Ridge regression,21.2075,16.5670,331.5459
+Random Forest,14.9203,11.3691,234.3528
+XGBoost,14.5739,11.2916,228.3805
