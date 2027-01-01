@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apartment Rent Prediction</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <header>
+      <h1>Apartment Rent Prediction</h1>
+      <button id="mode" type="button" aria-label="Change light and dark mode">Dark</button>
+    </header>
+    <p>The map shows the estimated rent of the same apartment in <span id="city-count">510</span> cities. Click a city or any point for details.</p>
+
+    <form id="home">
+      <label>Size (sq ft)
+        <input name="square_feet" type="number" min="150" max="6000" step="1" value="850" required>
+      </label>
+      <label>Bedrooms
+        <input name="bedrooms" type="number" min="0" max="9" value="2" required>
+      </label>
+      <label>Bathrooms
+        <input name="bathrooms" type="number" min="1" max="7" step="0.5" value="1" required>
+      </label>
+      <label>Monthly budget ($)
+        <input name="budget" type="number" min="0" step="1" value="1500">
+      </label>
+
+      <fieldset>
+        <legend>Pets</legend>
+        <label><input type="checkbox" name="cats"> Cats</label>
+        <label><input type="checkbox" name="dogs"> Dogs</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Amenities</legend>
+        <label><input type="checkbox" name="amenities" value="parking"> Parking</label>
+        <label><input type="checkbox" name="amenities" value="pool"> Pool</label>
+        <label><input type="checkbox" name="amenities" value="gym"> Gym</label>
+        <label><input type="checkbox" name="amenities" value="patio"> Patio</label>
+        <label><input type="checkbox" name="amenities" value="washer_dryer"> Washer, dryer</label>
+        <label><input type="checkbox" name="amenities" value="storage"> Storage</label>
+      </fieldset>
+      <details>
+        <summary>More amenities</summary>
+        <fieldset>
+          <label><input type="checkbox" name="amenities" value="air_conditioning"> Air conditioning</label>
+          <label><input type="checkbox" name="amenities" value="cable_tv"> Cable TV</label>
+          <label><input type="checkbox" name="amenities" value="clubhouse"> Clubhouse</label>
+          <label><input type="checkbox" name="amenities" value="dishwasher"> Dishwasher</label>
+          <label><input type="checkbox" name="amenities" value="doorman"> Doorman</label>
+          <label><input type="checkbox" name="amenities" value="elevator"> Elevator</label>
+          <label><input type="checkbox" name="amenities" value="fireplace"> Fireplace</label>
+          <label><input type="checkbox" name="amenities" value="gated"> Gated</label>
+          <label><input type="checkbox" name="amenities" value="hot_tub"> Hot tub</label>
+          <label><input type="checkbox" name="amenities" value="internet"> Internet</label>
+          <label><input type="checkbox" name="amenities" value="playground"> Playground</label>
+          <label><input type="checkbox" name="amenities" value="refrigerator"> Refrigerator</label>
+          <label><input type="checkbox" name="amenities" value="tennis"> Tennis</label>
+          <label><input type="checkbox" name="amenities" value="view"> View</label>
+          <label><input type="checkbox" name="amenities" value="wood_floors"> Wood floors</label>
+        </fieldset>
+      </details>
+    </form>
+
+    <p id="status" role="status"></p>
+    <footer>
+      Rents are from 2018 and 2019 listings. On test listings at new locations, the average error is 14.6%.
+      <a href="https://github.com/sedanurpeker/apartment-rent-prediction">Source code and details</a>
+    </footer>
+  </aside>
+
+  <main>
+    <div id="map"></div>
+    <div class="legend">
+      Estimated rent per month
+      <div class="legend-colors"></div>
+      <div class="legend-labels"><span>$600</span><span>$1,200</span><span>$1,800</span><span>$2,400</span><span>$3,000+</span></div>
+    </div>
+  </main>
+
+  <section id="result" hidden aria-live="polite">
+    <button id="close" type="button">Close</button>
+    <h2 id="place"></h2>
+    <p id="message"></p>
+    <div id="details">
+      <p class="rent" id="rent"></p>
+      <p id="range"></p>
+      <h3>What changes the rent</h3>
+      <p class="small">Compared with the average of the model, <span id="average"></span></p>
+      <table id="effects"></table>
+      <h3>Similar listings nearby</h3>
+      <table id="similar"></table>
+    </div>
+  </section>
+
+  <script src="leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
